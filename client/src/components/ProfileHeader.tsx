@@ -35,7 +35,7 @@ export default function ProfileHeader({
           <p className="text-base text-foreground leading-relaxed mb-3" data-testid="text-summary">
             {summary}
           </p>
-          <div className="flex items-center gap-3 text-sm text-muted-foreground mb-3 flex-wrap">
+          <div className="flex items-center gap-3 text-sm text-muted-foreground flex-wrap">
             <a
               href={`mailto:${email}`}
               className="hover:text-foreground transition-colors flex items-center gap-1.5"
@@ -45,38 +45,37 @@ export default function ProfileHeader({
               {email}
             </a>
             <span>•</span>
-            <div className="flex items-center gap-2">
+            <a
+              href={`tel:${phone}`}
+              className="hover:text-foreground transition-colors flex items-center gap-1.5"
+              data-testid="link-phone"
+            >
+              <Phone className="w-4 h-4" />
+              {phone}
+            </a>
+            <span>•</span>
+            {linkedinUrl && (
               <a
-                href={`tel:${phone}`}
-                className="hover:text-foreground transition-colors flex items-center gap-1.5"
-                data-testid="link-phone"
+                href={linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center w-8 h-8 rounded-md border border-input bg-background hover:bg-accent hover:text-accent-foreground transition-colors"
+                data-testid="link-linkedin"
               >
-                <Phone className="w-4 h-4" />
-                {phone}
+                <Linkedin className="w-4 h-4" />
               </a>
-              {linkedinUrl && (
-                <a
-                  href={linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-muted-foreground hover:text-foreground transition-colors"
-                  data-testid="link-linkedin"
-                >
-                  <Linkedin className="w-4 h-4" />
-                </a>
-              )}
-              {githubUrl && (
-                <a
-                  href={githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-muted-foreground hover:text-foreground transition-colors"
-                  data-testid="link-github"
-                >
-                  <Github className="w-4 h-4" />
-                </a>
-              )}
-            </div>
+            )}
+            {githubUrl && (
+              <a
+                href={githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center w-8 h-8 rounded-md border border-input bg-background hover:bg-accent hover:text-accent-foreground transition-colors"
+                data-testid="link-github"
+              >
+                <Github className="w-4 h-4" />
+              </a>
+            )}
           </div>
         </div>
       </div>

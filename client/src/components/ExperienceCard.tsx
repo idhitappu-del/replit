@@ -21,14 +21,16 @@ export default function ExperienceCard({
   const [isExpanded, setIsExpanded] = useState(false);
 
   return (
-    <div className="flex gap-4" data-testid={`card-experience-${company.toLowerCase().replace(/\s+/g, '-')}`}>
+    <div className="flex gap-4 p-4 rounded-lg border bg-card hover-elevate transition-all" data-testid={`card-experience-${company.toLowerCase().replace(/\s+/g, '-')}`}>
       <div className="flex-shrink-0">
-        <img
-          src={logoUrl}
-          alt={`${company} logo`}
-          className="w-12 h-12 rounded-md object-cover"
-          data-testid={`img-logo-${company.toLowerCase().replace(/\s+/g, '-')}`}
-        />
+        <div className="w-16 h-16 rounded-lg border bg-background flex items-center justify-center overflow-hidden shadow-sm">
+          <img
+            src={logoUrl}
+            alt={`${company} logo`}
+            className="w-full h-full object-cover"
+            data-testid={`img-logo-${company.toLowerCase().replace(/\s+/g, '-')}`}
+          />
+        </div>
       </div>
       <div className="flex-1 min-w-0">
         <h3 className="text-lg font-semibold mb-0.5" data-testid="text-company">
