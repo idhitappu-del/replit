@@ -1,3 +1,6 @@
+import { useState } from "react";
+import { ChevronDown, ChevronUp } from "lucide-react";
+
 interface EducationCardProps {
   institution: string;
   degree: string;
@@ -5,6 +8,7 @@ interface EducationCardProps {
   period: string;
   location: string;
   logoUrl: string;
+  coursework?: string[];
 }
 
 export default function EducationCard({
@@ -14,7 +18,10 @@ export default function EducationCard({
   period,
   location,
   logoUrl,
+  coursework,
 }: EducationCardProps) {
+  const [isExpanded, setIsExpanded] = useState(false);
+
   return (
     <div className="flex gap-6 mb-10" data-testid={`card-education-${institution.toLowerCase().replace(/\s+/g, '-')}`}>
       <div className="flex-shrink-0">
@@ -35,9 +42,40 @@ export default function EducationCard({
             <span className="text-muted-foreground"> ({specialization})</span>
           )}
         </div>
-        <div className="text-sm text-muted-foreground">
+        <div className="text-sm text-muted-foreground mb-2">
           {period} | {location}
         </div>
+        {coursework && coursework.length > 0 && (
+          <>
+            <button
+              onClick={() => setIsExpanded(!isExpanded)}
+              className="text-sm text-primary hover:underline flex items-center gap-1 mt-2"
+              data-testid="button-read-more"
+            >
+              {isExpanded ? (
+                <>
+                  Show less <ChevronUp className="w-4 h-4" />
+                </>
+              ) : (
+                <>
+                  Read more <ChevronDown className="w-4 h-4" />
+                </>
+              )}
+            </button>
+            {isExpanded && (
+              <div className="mt-3 text-sm text-foreground" data-testid="text-coursework">
+                <div className="font-medium mb-2">Relevant Coursework:</div>
+                <ul className="space-y-1">
+                  {coursework.map((course, index) => (
+                    <li key={index} className="pl-4 relative before:content-['•'] before:absolute before:left-0 before:text-muted-foreground">
+                      {course}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </>
+        )}
       </div>
     </div>
   );

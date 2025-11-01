@@ -85,21 +85,37 @@ export default function Portfolio() {
             title="Education"
             icon={<GraduationCap className="w-7 h-7" />}
           />
-          <EducationCard
-            institution="UTD, Dallas"
-            degree="MS Computer Science"
-            specialization="AI Specialization"
-            period="Jan 2018 - Apr 2020"
-            location="Dallas, TX"
-            logoUrl={utdLogo}
-          />
-          <EducationCard
-            institution="GITAM, Bengaluru"
-            degree="B.Tech Computer Science"
-            period="Aug 2013 - April 2017"
-            location="Bengaluru, India"
-            logoUrl={gitamLogo}
-          />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <EducationCard
+              institution="UTD, Dallas"
+              degree="MS Computer Science"
+              specialization="AI Specialization"
+              period="Jan 2018 - Apr 2020"
+              location="Dallas, TX"
+              logoUrl={utdLogo}
+              coursework={[
+                "Machine Learning",
+                "Natural Language Processing",
+                "Computer Vision",
+                "Deep Learning",
+                "Big Data Analytics",
+              ]}
+            />
+            <EducationCard
+              institution="GITAM, Bengaluru"
+              degree="B.Tech Computer Science"
+              period="Aug 2013 - April 2017"
+              location="Bengaluru, India"
+              logoUrl={gitamLogo}
+              coursework={[
+                "Data Structures and Algorithms",
+                "Operating Systems",
+                "Database Management Systems",
+                "Computer Networks",
+                "Software Engineering",
+              ]}
+            />
+          </div>
         </section>
 
         <section className="mt-24">
