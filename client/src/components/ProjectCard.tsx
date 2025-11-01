@@ -19,21 +19,21 @@ export default function ProjectCard({
         <h3 className="text-lg font-semibold" data-testid="text-project-title">
           {title}
         </h3>
+        {technologies && (
+          <span className="text-sm text-muted-foreground" data-testid="text-technologies">
+            | {technologies}
+          </span>
+        )}
         {githubUrl && (
           <a
             href={githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-foreground transition-colors"
+            className="text-muted-foreground hover:text-foreground transition-colors ml-1"
             data-testid="link-github-project"
           >
-            <Github className="w-5 h-5" />
+            <Github className="w-4 h-4" />
           </a>
-        )}
-        {technologies && (
-          <span className="text-sm text-muted-foreground" data-testid="text-technologies">
-            | {technologies}
-          </span>
         )}
       </div>
       <ul className="space-y-2">

@@ -4,7 +4,8 @@ import ExperienceCard from "@/components/ExperienceCard";
 import EducationCard from "@/components/EducationCard";
 import ProjectCard from "@/components/ProjectCard";
 import SkillsSection from "@/components/SkillsSection";
-import { Briefcase, GraduationCap, Code, Wrench } from "lucide-react";
+import VolunteeringSection from "@/components/VolunteeringSection";
+import { Briefcase, GraduationCap, Code, Wrench, Heart } from "lucide-react";
 
 import profileImage from "@assets/stock_images/professional_softwar_655ff4b4.jpg";
 import goldenLogo from "@assets/stock_images/modern_tech_company__ad8e88d7.jpg";
@@ -202,6 +203,18 @@ export default function Portfolio() {
                 ],
               },
             ]}
+          />
+        </section>
+
+        <section className="mt-16">
+          <SectionHeader
+            title="Volunteering"
+            icon={<Heart className="w-6 h-6" />}
+          />
+          <VolunteeringSection
+            title="Student Instructor for K-12 higher education"
+            description="Schooled more than 300 kids varying from middle school to high school on how to code. Encouraged them towards computer science. Taught them JavaScript, Python (pandas, numpy, OpenCV), C, C++, Data Structures."
+            details={[]}
           />
         </section>
 

@@ -38,43 +38,45 @@ export default function ProfileHeader({
           <div className="flex items-center gap-3 text-sm text-muted-foreground mb-3 flex-wrap">
             <a
               href={`mailto:${email}`}
-              className="hover:text-foreground transition-colors"
+              className="hover:text-foreground transition-colors flex items-center gap-1.5"
               data-testid="link-email"
             >
+              <Mail className="w-4 h-4" />
               {email}
             </a>
             <span>•</span>
-            <a
-              href={`tel:${phone}`}
-              className="hover:text-foreground transition-colors"
-              data-testid="link-phone"
-            >
-              {phone}
-            </a>
-          </div>
-          <div className="flex items-center gap-3">
-            {linkedinUrl && (
+            <div className="flex items-center gap-2">
               <a
-                href={linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-foreground transition-colors"
-                data-testid="link-linkedin"
+                href={`tel:${phone}`}
+                className="hover:text-foreground transition-colors flex items-center gap-1.5"
+                data-testid="link-phone"
               >
-                <Linkedin className="w-5 h-5" />
+                <Phone className="w-4 h-4" />
+                {phone}
               </a>
-            )}
-            {githubUrl && (
-              <a
-                href={githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-foreground transition-colors"
-                data-testid="link-github"
-              >
-                <Github className="w-5 h-5" />
-              </a>
-            )}
+              {linkedinUrl && (
+                <a
+                  href={linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-muted-foreground hover:text-foreground transition-colors"
+                  data-testid="link-linkedin"
+                >
+                  <Linkedin className="w-4 h-4" />
+                </a>
+              )}
+              {githubUrl && (
+                <a
+                  href={githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-muted-foreground hover:text-foreground transition-colors"
+                  data-testid="link-github"
+                >
+                  <Github className="w-4 h-4" />
+                </a>
+              )}
+            </div>
           </div>
         </div>
       </div>
