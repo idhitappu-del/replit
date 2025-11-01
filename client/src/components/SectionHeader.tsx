@@ -5,9 +5,9 @@ interface SectionHeaderProps {
 
 export default function SectionHeader({ title, icon }: SectionHeaderProps) {
   return (
-    <div className="flex items-center gap-3 mb-12 pb-4 border-b">
+    <div className="flex items-center gap-3 mb-8 pb-3 border-b">
       <div className="text-muted-foreground">{icon}</div>
-      <h2 className="text-3xl font-bold" data-testid={`heading-${title.toLowerCase()}`}>
+      <h2 className="text-2xl font-bold" data-testid={`heading-${title.toLowerCase()}`}>
         {title}
       </h2>
     </div>

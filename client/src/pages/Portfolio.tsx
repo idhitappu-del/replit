@@ -17,7 +17,7 @@ import gitamLogo from "@assets/stock_images/university_campus_bu_ecfdb160.jpg";
 export default function Portfolio() {
   return (
     <div className="min-h-screen bg-background">
-      <div className="max-w-4xl mx-auto px-6 py-8">
+      <div className="max-w-5xl mx-auto px-6 py-6">
         <ProfileHeader
           name="Goutham Kumar Punati"
           email="goutham2547@gmail.com"
@@ -28,62 +28,64 @@ export default function Portfolio() {
           imageUrl={profileImage}
         />
 
-        <section className="mt-24">
+        <section className="mt-16">
           <SectionHeader
             title="Experience"
-            icon={<Briefcase className="w-7 h-7" />}
+            icon={<Briefcase className="w-6 h-6" />}
           />
-          <ExperienceCard
-            company="GOLDEN"
-            role="SOFTWARE ENGINEER"
-            period="Jan 2023 – Present"
-            location="Hyderabad, India"
-            description={[
-              "Designed wireframes, prototypes, and responsive web/mobile layouts using Figma, improving user satisfaction metrics by 20%.",
-              "Collaborated with engineering teams to implement Figma designs, enhancing alignment between design and development.",
-            ]}
-            logoUrl={goldenLogo}
-          />
-          <ExperienceCard
-            company="SANTA MONICA STUDIOS"
-            role="SOFTWARE ENGINEER"
-            period="Oct 2021 – Dec 2022"
-            location="Los Angeles, CA, US"
-            description={[
-              "Developed a GPU-driven procedural rendering pipeline that automated asset generation for large-scale environments. Optimized mesh creation using batched draw calls, improving frame rates by 18% and reducing CPU-GPU overhead by 25% in real-time scenes.",
-              "Collaborated with the rendering and tools teams to integrate buffer-based scene streaming, increasing environment load speed.",
-            ]}
-            logoUrl={santaMonicaLogo}
-          />
-          <ExperienceCard
-            company="BUNGIE INC"
-            role="SOFTWARE ENGINEER"
-            period="Apr 2020 – Sep 2021"
-            location="Bellevue, WA, US"
-            description={[
-              "Used convolutional neural networks and map analysis to create a Non Playable Character that tracks players and counters their actions.",
-              "Implemented a raycasting system using Nvidia PhysX that increased the hit detection of players that have high server ping by 9.3%.",
-            ]}
-            logoUrl={bungieLogo}
-          />
-          <ExperienceCard
-            company="BMTC"
-            role="INTERN"
-            period="May 2016 – Aug 2016"
-            location="Bengaluru, India"
-            description={[
-              "Worked on their product called FMS (Fleet Management System)",
-              "Developed specialized functions using JavaScript that decreased the website page load by nearly 10 ms.",
-              "Created scripts to automate common tasks and increase productivity.",
-            ]}
-            logoUrl={bmtcLogo}
-          />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <ExperienceCard
+              company="GOLDEN"
+              role="SOFTWARE ENGINEER"
+              period="Jan 2023 – Present"
+              location="Hyderabad, India"
+              description={[
+                "Designed wireframes, prototypes, and responsive web/mobile layouts using Figma, improving user satisfaction metrics by 20%.",
+                "Collaborated with engineering teams to implement Figma designs, enhancing alignment between design and development.",
+              ]}
+              logoUrl={goldenLogo}
+            />
+            <ExperienceCard
+              company="SANTA MONICA STUDIOS"
+              role="SOFTWARE ENGINEER"
+              period="Oct 2021 – Dec 2022"
+              location="Los Angeles, CA, US"
+              description={[
+                "Developed a GPU-driven procedural rendering pipeline that automated asset generation for large-scale environments. Optimized mesh creation using batched draw calls, improving frame rates by 18% and reducing CPU-GPU overhead by 25% in real-time scenes.",
+                "Collaborated with the rendering and tools teams to integrate buffer-based scene streaming, increasing environment load speed.",
+              ]}
+              logoUrl={santaMonicaLogo}
+            />
+            <ExperienceCard
+              company="BUNGIE INC"
+              role="SOFTWARE ENGINEER"
+              period="Apr 2020 – Sep 2021"
+              location="Bellevue, WA, US"
+              description={[
+                "Used convolutional neural networks and map analysis to create a Non Playable Character that tracks players and counters their actions.",
+                "Implemented a raycasting system using Nvidia PhysX that increased the hit detection of players that have high server ping by 9.3%.",
+              ]}
+              logoUrl={bungieLogo}
+            />
+            <ExperienceCard
+              company="BMTC"
+              role="INTERN"
+              period="May 2016 – Aug 2016"
+              location="Bengaluru, India"
+              description={[
+                "Worked on their product called FMS (Fleet Management System)",
+                "Developed specialized functions using JavaScript that decreased the website page load by nearly 10 ms.",
+                "Created scripts to automate common tasks and increase productivity.",
+              ]}
+              logoUrl={bmtcLogo}
+            />
+          </div>
         </section>
 
-        <section className="mt-24">
+        <section className="mt-16">
           <SectionHeader
             title="Education"
-            icon={<GraduationCap className="w-7 h-7" />}
+            icon={<GraduationCap className="w-6 h-6" />}
           />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <EducationCard
@@ -118,10 +120,10 @@ export default function Portfolio() {
           </div>
         </section>
 
-        <section className="mt-24">
+        <section className="mt-16">
           <SectionHeader
             title="Projects"
-            icon={<Code className="w-7 h-7" />}
+            icon={<Code className="w-6 h-6" />}
           />
           <ProjectCard
             title="PREDICTION OF FAULTY WATER PUMPS"
@@ -152,10 +154,10 @@ export default function Portfolio() {
           />
         </section>
 
-        <section className="mt-24">
+        <section className="mt-16">
           <SectionHeader
             title="Skills"
-            icon={<Wrench className="w-7 h-7" />}
+            icon={<Wrench className="w-6 h-6" />}
           />
           <SkillsSection
             categories={[
@@ -203,8 +205,8 @@ export default function Portfolio() {
           />
         </section>
 
-        <section className="mt-24 pb-16">
-          <div className="border-t pt-8 text-center text-sm text-muted-foreground">
+        <section className="mt-16 pb-12">
+          <div className="border-t pt-6 text-center text-sm text-muted-foreground">
             <p>© 2025 Goutham Kumar Punati. All rights reserved.</p>
           </div>
         </section>

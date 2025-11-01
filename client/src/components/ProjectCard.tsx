@@ -14,8 +14,11 @@ export default function ProjectCard({
   githubUrl,
 }: ProjectCardProps) {
   return (
-    <div className="mb-8" data-testid={`card-project-${title.toLowerCase().replace(/\s+/g, '-')}`}>
+    <div className="mb-6" data-testid={`card-project-${title.toLowerCase().replace(/\s+/g, '-')}`}>
       <div className="flex items-center gap-2 mb-2">
+        <h3 className="text-lg font-semibold" data-testid="text-project-title">
+          {title}
+        </h3>
         {githubUrl && (
           <a
             href={githubUrl}
@@ -27,9 +30,6 @@ export default function ProjectCard({
             <Github className="w-5 h-5" />
           </a>
         )}
-        <h3 className="text-lg font-semibold" data-testid="text-project-title">
-          {title}
-        </h3>
         {technologies && (
           <span className="text-sm text-muted-foreground" data-testid="text-technologies">
             | {technologies}

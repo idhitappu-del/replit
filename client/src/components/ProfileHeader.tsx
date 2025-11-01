@@ -20,62 +20,64 @@ export default function ProfileHeader({
   imageUrl,
 }: ProfileHeaderProps) {
   return (
-    <header className="text-center py-16">
-      <img
-        src={imageUrl}
-        alt={name}
-        className="w-32 h-32 rounded-full mx-auto mb-6 object-cover"
-        data-testid="img-profile"
-      />
-      <h1 className="text-5xl font-bold mb-4" data-testid="text-name">
-        {name}
-      </h1>
-      <div className="flex items-center justify-center gap-4 text-muted-foreground mb-6 flex-wrap">
-        <a
-          href={`mailto:${email}`}
-          className="flex items-center gap-2 hover:text-foreground transition-colors"
-          data-testid="link-email"
-        >
-          <Mail className="w-4 h-4" />
-          <span>{email}</span>
-        </a>
-        <span className="text-muted-foreground/50">•</span>
-        <a
-          href={`tel:${phone}`}
-          className="flex items-center gap-2 hover:text-foreground transition-colors"
-          data-testid="link-phone"
-        >
-          <Phone className="w-4 h-4" />
-          <span>{phone}</span>
-        </a>
+    <header className="py-12">
+      <div className="flex gap-6 items-start">
+        <img
+          src={imageUrl}
+          alt={name}
+          className="w-24 h-24 rounded-full object-cover flex-shrink-0"
+          data-testid="img-profile"
+        />
+        <div className="flex-1">
+          <h1 className="text-3xl font-bold mb-2" data-testid="text-name">
+            {name}
+          </h1>
+          <p className="text-base text-foreground leading-relaxed mb-3" data-testid="text-summary">
+            {summary}
+          </p>
+          <div className="flex items-center gap-3 text-sm text-muted-foreground mb-3 flex-wrap">
+            <a
+              href={`mailto:${email}`}
+              className="hover:text-foreground transition-colors"
+              data-testid="link-email"
+            >
+              {email}
+            </a>
+            <span>•</span>
+            <a
+              href={`tel:${phone}`}
+              className="hover:text-foreground transition-colors"
+              data-testid="link-phone"
+            >
+              {phone}
+            </a>
+          </div>
+          <div className="flex items-center gap-3">
+            {linkedinUrl && (
+              <a
+                href={linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted-foreground hover:text-foreground transition-colors"
+                data-testid="link-linkedin"
+              >
+                <Linkedin className="w-5 h-5" />
+              </a>
+            )}
+            {githubUrl && (
+              <a
+                href={githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted-foreground hover:text-foreground transition-colors"
+                data-testid="link-github"
+              >
+                <Github className="w-5 h-5" />
+              </a>
+            )}
+          </div>
+        </div>
       </div>
-      <div className="flex items-center justify-center gap-4 mb-8">
-        {githubUrl && (
-          <a
-            href={githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-foreground transition-colors"
-            data-testid="link-github"
-          >
-            <Github className="w-5 h-5" />
-          </a>
-        )}
-        {linkedinUrl && (
-          <a
-            href={linkedinUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-foreground transition-colors"
-            data-testid="link-linkedin"
-          >
-            <Linkedin className="w-5 h-5" />
-          </a>
-        )}
-      </div>
-      <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed" data-testid="text-summary">
-        {summary}
-      </p>
     </header>
   );
 }
